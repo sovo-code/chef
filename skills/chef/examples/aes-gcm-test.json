@@ -1,0 +1,6 @@
+[
+  {"op":"From Base64"},
+  {"op":"AES Encrypt","args":["0x000102030405060708090a0b0c0d0e0f","0x000102030405060708090a0b","GCM","Raw","Hex","example"]},
+  {"op":"AES Decrypt","args":["0x000102030405060708090a0b0c0d0e0f","0x000102030405060708090a0b","GCM","Hex","Raw","","example"]},
+  {"op":"UTF8 Decode"}
+]

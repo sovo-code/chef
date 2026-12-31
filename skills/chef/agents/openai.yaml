@@ -1,0 +1,5 @@
+interface:
+  display_name: "Chef Data Tools"
+  short_description: "Convert files and run local data recipes with chef"
+  default_prompt: "Use $chef to inspect the input and run a local data transformation."
+

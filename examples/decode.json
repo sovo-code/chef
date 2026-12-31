@@ -1,0 +1,4 @@
+[
+  {"op":"From Base64","args":[]},
+  {"op":"To Hex","args":["Space"]}
+]

@@ -1,0 +1,5 @@
+[
+  {"op":"Unzip","args":["",true,"data.csv"]},
+  {"op":"Decode text","args":["GBK"]},
+  {"op":"CSV to JSON"}
+]

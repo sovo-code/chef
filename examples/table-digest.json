@@ -1,0 +1,7 @@
+[
+  {"op":"From Base32"},
+  {"op":"Gunzip"},
+  {"op":"CSV to JSON"},
+  {"op":"SHA256"},
+  {"op":"Uppercase"}
+]

@@ -1,0 +1,208 @@
+// Extracted and modified for chef. Source revision and license in THIRD_PARTY.md.
+/*
+ * -----------------------------------------------------------------------------
+ * Project:     rxchef
+ * Author:      Michael Weiss
+ * Source:      Ported from GCHQ's CyberChef (JavaScript)
+ * License:     Apache-2.0
+ * Description: Implementation of the RC2 Encrypt operation.
+ * -----------------------------------------------------------------------------
+ */
+
+use super::{Failure, Param};
+use cipher::{BlockEncrypt, generic_array::GenericArray};
+use rc2::Rc2;
+
+/// RC2 Encrypt operation.
+///
+/// RC2 (also known as ARC2) is a symmetric-key block cipher designed by Ron Rivest in 1987.
+/// Supports CBC mode with 8-byte IV, or ECB mode when IV is empty. Uses PKCS#7 padding.
+struct RC2Encrypt;
+
+/// RC2 key expansion (RFC 2268)
+#[allow(dead_code)]
+fn rc2_expand_key(key: &[u8]) -> [u16; 64] {
+    const PITABLE: [u8; 256] = [
+        217, 120, 249, 196, 25, 221, 181, 237, 40, 233, 253, 121, 74, 160, 216, 157, 198, 126, 55,
+        131, 43, 118, 83, 142, 98, 76, 100, 136, 68, 139, 251, 162, 0, 240, 188, 177, 186, 143,
+        153, 217, 112, 247, 235, 92, 210, 88, 199, 195, 187, 44, 165, 101, 214, 161, 245, 9, 72,
+        224, 226, 201, 152, 172, 212, 69, 120, 168, 252, 134, 224, 180, 71, 116, 205, 225, 252, 22,
+        155, 145, 63, 204, 54, 129, 34, 24, 94, 246, 177, 75, 102, 227, 141, 139, 255, 196, 179,
+        116, 154, 153, 103, 196, 65, 145, 184, 108, 201, 229, 105, 148, 27, 203, 161, 104, 229, 70,
+        181, 149, 171, 253, 69, 169, 245, 100, 32, 144, 49, 209, 104, 83, 38, 240, 243, 213, 234,
+        173, 252, 241, 73, 93, 209, 18, 19, 109, 231, 55, 192, 19, 151, 230, 224, 15, 2, 48, 138,
+        233, 153, 227, 21, 46, 219, 31, 201, 141, 37, 15, 154, 183, 247, 26, 248, 145, 220, 39,
+        110, 247, 155, 46, 155, 87, 31, 253, 126, 149, 195, 108, 241, 23, 30, 31, 237, 62, 179,
+        129, 139, 149, 51, 68, 236, 213, 72, 252, 93, 93, 196, 144, 246, 147, 236, 194, 29, 198,
+        36, 107, 237, 111, 171, 141, 3, 53, 236, 12, 195, 118, 60, 213, 121, 65, 213, 200, 52, 19,
+        199, 226, 216, 243, 50, 55, 178, 178, 194, 104, 156, 160, 142, 236, 215, 45, 194, 129, 41,
+        134, 157, 29, 211, 172, 13, 41,
+    ];
+
+    let key_len = key.len();
+    let mut l = [0u8; 128];
+    for (i, &b) in key.iter().enumerate() {
+        l[i] = b;
+    }
+    for i in key_len..128 {
+        l[i] = PITABLE[((l[i - 1] as usize) + (l[i - key_len] as usize)) % 256];
+    }
+    // CyberChef's node-forge backend always creates its RC2 cipher with
+    // 128 effective key bits.  In RFC 2268 notation this makes T8 = 16,
+    // independently of the number of bytes in the supplied user key.
+    const T8: usize = 16;
+    l[128 - T8] = PITABLE[l[128 - T8] as usize];
+    for i in (0..128 - T8).rev() {
+        l[i] = PITABLE[l[i + 1] as usize ^ l[i + T8] as usize];
+    }
+    let mut k = [0u16; 64];
+    for i in 0..64 {
+        k[i] = (l[2 * i] as u16) + ((l[2 * i + 1] as u16) << 8);
+    }
+    k
+}
+
+/// RC2 encrypt a single 8-byte block (RFC 2268)
+fn rc2_encrypt_block(block: &[u8; 8], cipher: &Rc2) -> [u8; 8] {
+    let mut encrypted = GenericArray::clone_from_slice(block);
+    cipher.encrypt_block(&mut encrypted);
+    let mut out = [0u8; 8];
+    out.copy_from_slice(&encrypted);
+    out
+}
+
+/// Apply PKCS#7 padding to a multiple of 8 bytes
+fn pkcs7_pad_8(data: &[u8]) -> Vec<u8> {
+    let pad_len = 8 - (data.len() % 8);
+    let mut padded = data.to_vec();
+    padded.extend(std::iter::repeat_n(pad_len as u8, pad_len));
+    padded
+}
+
+impl RC2Encrypt {
+    fn transform(&self, input: Vec<u8>, args: &[Param]) -> Result<Vec<u8>, Failure> {
+        let key_str = args.first().and_then(|a| a.as_str()).unwrap_or("");
+        let iv_str = args.get(1).and_then(|a| a.as_str()).unwrap_or("");
+        let input_fmt = args.get(2).and_then(|a| a.as_str()).unwrap_or("Raw");
+        let output_fmt = args.get(3).and_then(|a| a.as_str()).unwrap_or("Hex");
+
+        let key_bytes: Vec<u8> = if let Some(hex_input) = key_str.strip_prefix("0x") {
+            hex::decode(hex_input).map_err(|e| Failure::InvalidArgument {
+                name: "Key".to_string(),
+                reason: e.to_string(),
+            })?
+        } else {
+            key_str.as_bytes().to_vec()
+        };
+
+        if key_bytes.is_empty() {
+            return Err(Failure::InvalidArgument {
+                name: "Key".to_string(),
+                reason: "Key must not be empty".to_string(),
+            });
+        }
+        if key_bytes.len() > 128 {
+            return Err(Failure::InvalidArgument {
+                name: "Key".to_string(),
+                reason: "Key must not exceed 128 bytes".to_string(),
+            });
+        }
+
+        let iv_bytes: Vec<u8> = if iv_str.is_empty() {
+            vec![]
+        } else if let Some(hex_input) = iv_str.strip_prefix("0x") {
+            hex::decode(hex_input).map_err(|e| Failure::InvalidArgument {
+                name: "IV".to_string(),
+                reason: e.to_string(),
+            })?
+        } else {
+            iv_str.as_bytes().to_vec()
+        };
+
+        if !iv_bytes.is_empty() && iv_bytes.len() != 8 {
+            return Err(Failure::InvalidArgument {
+                name: "IV".to_string(),
+                reason: "IV must be 8 bytes for CBC mode or empty for ECB mode".to_string(),
+            });
+        }
+
+        let plain_bytes: Vec<u8> = match input_fmt {
+            "Hex" => hex::decode(&input).map_err(|e| Failure::InvalidInput(e.to_string()))?,
+            _ => input,
+        };
+
+        let padded = pkcs7_pad_8(&plain_bytes);
+        // CyberChef's node-forge backend fixes RC2's effective key length at
+        // 128 bits, even when the supplied user key contains fewer bytes.
+        let cipher = Rc2::new_with_eff_key_len(&key_bytes, 128);
+        let mut ciphertext = Vec::with_capacity(padded.len());
+
+        if iv_bytes.is_empty() {
+            // ECB mode
+            for chunk in padded.chunks(8) {
+                let mut block = [0u8; 8];
+                block.copy_from_slice(chunk);
+                let enc = rc2_encrypt_block(&block, &cipher);
+                ciphertext.extend_from_slice(&enc);
+            }
+        } else {
+            // CBC mode
+            let mut prev = [0u8; 8];
+            prev.copy_from_slice(&iv_bytes);
+            for chunk in padded.chunks(8) {
+                let mut block = [0u8; 8];
+                for i in 0..8 {
+                    block[i] = chunk[i] ^ prev[i];
+                }
+                let enc = rc2_encrypt_block(&block, &cipher);
+                prev.copy_from_slice(&enc);
+                ciphertext.extend_from_slice(&enc);
+            }
+        }
+
+        match output_fmt {
+            "Hex" => Ok(hex::encode(&ciphertext).into_bytes()),
+            _ => Ok(ciphertext),
+        }
+    }
+}
+#[derive(serde::Serialize, serde::Deserialize, schemars::JsonSchema)]
+enum InputChoice {
+    #[serde(rename = "Raw")]
+    V0,
+    #[serde(rename = "Hex")]
+    V1,
+}
+#[derive(serde::Serialize, serde::Deserialize, schemars::JsonSchema)]
+enum OutputChoice {
+    #[serde(rename = "Hex")]
+    V0,
+    #[serde(rename = "Raw")]
+    V1,
+}
+#[derive(serde::Deserialize, serde::Serialize, schemars::JsonSchema)]
+#[serde(default, deny_unknown_fields)]
+struct Params {
+    key: String,
+    iv: String,
+    input: InputChoice,
+    output: OutputChoice,
+}
+impl Default for Params {
+    fn default() -> Self {
+        Self {
+            key: "".into(),
+            iv: "".into(),
+            input: InputChoice::V0,
+            output: OutputChoice::V0,
+        }
+    }
+}
+impl crate::registry::Operation for Params {
+    fn apply(&self, data: Vec<u8>, max: usize) -> crate::engine::Result<Vec<u8>> {
+        super::apply("rc2_encrypt", self, data, max, |input, args| {
+            RC2Encrypt.transform(input, args)
+        })
+    }
+}
+inventory::submit! {crate::registry::Registration::new::<Params>("rc2_encrypt",3940,super::Bytes,super::Bytes).with_metadata(info!("crypto","Apply RC2 Encrypt to local input.",["互操作"],"ABC","text")).with_sample_args("{\"key\":\"0123456789abcdef\",\"iv\":\"12345678\"}")}

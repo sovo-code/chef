@@ -1,0 +1,7 @@
+[
+  {"op":"Comment","args":["Select one JSON value from each line"]},
+  {"op":"Fork","args":["\\n",",",false]},
+  {"op":"json_pointer","args":["/id"]},
+  {"op":"Merge","args":[true]},
+  {"op":"Return"}
+]

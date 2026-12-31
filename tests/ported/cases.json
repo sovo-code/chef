@@ -1,0 +1,829 @@
+[
+  {
+    "name": "affine_cipher_decode",
+    "upstream": "Affine Cipher Decode",
+    "category": "encoding",
+    "keys": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "name": "affine_cipher_encode",
+    "upstream": "Affine Cipher Encode",
+    "category": "encoding",
+    "keys": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "name": "amf_decode",
+    "upstream": "AMF Decode",
+    "category": "format",
+    "keys": [
+      "format"
+    ]
+  },
+  {
+    "name": "amf_encode",
+    "upstream": "AMF Encode",
+    "category": "format",
+    "keys": [
+      "format"
+    ]
+  },
+  {
+    "name": "bacon_cipher_decode",
+    "upstream": "Bacon Cipher Decode",
+    "category": "encoding",
+    "keys": [
+      "alphabet",
+      "translation",
+      "invert_translation"
+    ]
+  },
+  {
+    "name": "bacon_cipher_encode",
+    "upstream": "Bacon Cipher Encode",
+    "category": "encoding",
+    "keys": [
+      "alphabet",
+      "translation",
+      "keep_extra_characters",
+      "invert_translation"
+    ]
+  },
+  {
+    "name": "bifid_cipher_decode",
+    "upstream": "Bifid Cipher Decode",
+    "category": "encoding",
+    "keys": [
+      "keyword"
+    ]
+  },
+  {
+    "name": "bifid_cipher_encode",
+    "upstream": "Bifid Cipher Encode",
+    "category": "encoding",
+    "keys": [
+      "keyword"
+    ]
+  },
+  {
+    "name": "caesar_box_cipher",
+    "upstream": "Caesar Box Cipher",
+    "category": "encoding",
+    "keys": [
+      "box_height"
+    ]
+  },
+  {
+    "name": "caret_m_decode",
+    "upstream": "Caret/M-decode",
+    "category": "encoding",
+    "keys": []
+  },
+  {
+    "name": "cetacean_cipher_decode",
+    "upstream": "Cetacean Cipher Decode",
+    "category": "encoding",
+    "keys": []
+  },
+  {
+    "name": "cetacean_cipher_encode",
+    "upstream": "Cetacean Cipher Encode",
+    "category": "encoding",
+    "keys": []
+  },
+  {
+    "name": "convert_coordinate_format",
+    "upstream": "Convert co-ordinate format",
+    "category": "analysis",
+    "keys": [
+      "input_format",
+      "input_delimiter",
+      "output_format",
+      "output_delimiter",
+      "include_compass_directions",
+      "precision"
+    ]
+  },
+  {
+    "name": "css_beautify",
+    "upstream": "CSS Beautify",
+    "category": "code",
+    "keys": [
+      "indent_string"
+    ]
+  },
+  {
+    "name": "css_minify",
+    "upstream": "CSS Minify",
+    "category": "code",
+    "keys": [
+      "preserve_comments"
+    ]
+  },
+  {
+    "name": "diff",
+    "upstream": "Diff",
+    "category": "text",
+    "keys": [
+      "sample_delimiter",
+      "show_added",
+      "show_removed",
+      "show_subtraction",
+      "ignore_whitespace",
+      "ignore_case"
+    ]
+  },
+  {
+    "name": "elf_info",
+    "upstream": "ELF Info",
+    "category": "analysis",
+    "keys": []
+  },
+  {
+    "name": "extract_exif",
+    "upstream": "Extract EXIF",
+    "category": "extract",
+    "keys": []
+  },
+  {
+    "name": "extract_files",
+    "upstream": "Extract Files",
+    "category": "extract",
+    "keys": [
+      "images",
+      "documents",
+      "archives",
+      "ignore_failed_extractions",
+      "minimum_file_size"
+    ]
+  },
+  {
+    "name": "file_tree",
+    "upstream": "File Tree",
+    "category": "text",
+    "keys": [
+      "file_path_delimiter",
+      "delimiter"
+    ]
+  },
+  {
+    "name": "from_bech32",
+    "upstream": "From Bech32",
+    "category": "encoding",
+    "keys": [
+      "encoding",
+      "output_format"
+    ]
+  },
+  {
+    "name": "fuzzy_match",
+    "upstream": "Fuzzy Match",
+    "category": "text",
+    "keys": [
+      "search",
+      "sequential_bonus",
+      "separator_bonus",
+      "camel_bonus",
+      "first_letter_bonus",
+      "leading_letter_penalty",
+      "max_leading_letter_penalty",
+      "unmatched_letter_penalty"
+    ]
+  },
+  {
+    "name": "generic_code_beautify",
+    "upstream": "Generic Code Beautify",
+    "category": "code",
+    "keys": []
+  },
+  {
+    "name": "heatmap_chart",
+    "upstream": "Heatmap chart",
+    "category": "chart",
+    "keys": [
+      "record_delimiter",
+      "field_delimiter",
+      "number_of_vertical_bins",
+      "number_of_horizontal_bins",
+      "use_column_headers_as_labels",
+      "x_label",
+      "y_label",
+      "draw_bin_edges",
+      "min_colour_value",
+      "max_colour_value"
+    ]
+  },
+  {
+    "name": "hex_density_chart",
+    "upstream": "Hex Density chart",
+    "category": "chart",
+    "keys": [
+      "record_delimiter",
+      "field_delimiter",
+      "pack_radius",
+      "draw_radius",
+      "use_column_headers_as_labels",
+      "x_label",
+      "y_label",
+      "draw_hexagon_edges",
+      "min_colour_value",
+      "max_colour_value",
+      "draw_empty_hexagons_within_data_boundaries"
+    ]
+  },
+  {
+    "name": "index_of_coincidence",
+    "upstream": "Index of Coincidence",
+    "category": "analysis",
+    "keys": []
+  },
+  {
+    "name": "ipv6_transition_addresses",
+    "upstream": "IPv6 Transition Addresses",
+    "category": "network",
+    "keys": [
+      "ignore_ranges",
+      "remove_headers"
+    ]
+  },
+  {
+    "name": "lzstring_compress",
+    "upstream": "LZString Compress",
+    "category": "compression",
+    "keys": [
+      "compression_format"
+    ]
+  },
+  {
+    "name": "lzstring_decompress",
+    "upstream": "LZString Decompress",
+    "category": "compression",
+    "keys": [
+      "compression_format"
+    ]
+  },
+  {
+    "name": "lznt1_decompress",
+    "upstream": "LZNT1 Decompress",
+    "category": "compression",
+    "keys": []
+  },
+  {
+    "name": "mime_decoding",
+    "upstream": "MIME Decoding",
+    "category": "encoding",
+    "keys": []
+  },
+  {
+    "name": "offset_checker",
+    "upstream": "Offset checker",
+    "category": "analysis",
+    "keys": [
+      "sample_delimiter"
+    ]
+  },
+  {
+    "name": "parity_bit",
+    "upstream": "Parity Bit",
+    "category": "analysis",
+    "keys": [
+      "mode",
+      "position",
+      "encode_or_decode",
+      "delimiter"
+    ]
+  },
+  {
+    "name": "parse_ip_range",
+    "upstream": "Parse IP range",
+    "category": "network",
+    "keys": [
+      "include_network_info",
+      "enumerate_ip_addresses",
+      "allow_large_queries"
+    ]
+  },
+  {
+    "name": "parse_ssh_host_key",
+    "upstream": "Parse SSH Host Key",
+    "category": "network",
+    "keys": [
+      "input_format"
+    ]
+  },
+  {
+    "name": "parse_user_agent",
+    "upstream": "Parse User Agent",
+    "category": "network",
+    "keys": []
+  },
+  {
+    "name": "php_deserialize",
+    "upstream": "PHP Deserialize",
+    "category": "format",
+    "keys": [
+      "output_valid_json"
+    ]
+  },
+  {
+    "name": "php_serialize",
+    "upstream": "PHP Serialize",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "rail_fence_cipher_decode",
+    "upstream": "Rail Fence Cipher Decode",
+    "category": "encoding",
+    "keys": [
+      "key",
+      "offset"
+    ]
+  },
+  {
+    "name": "rail_fence_cipher_encode",
+    "upstream": "Rail Fence Cipher Encode",
+    "category": "encoding",
+    "keys": [
+      "key",
+      "offset"
+    ]
+  },
+  {
+    "name": "rake",
+    "upstream": "RAKE",
+    "category": "analysis",
+    "keys": [
+      "word_delimiter_regex",
+      "sentence_delimiter_regex",
+      "stop_words"
+    ]
+  },
+  {
+    "name": "remove_exif",
+    "upstream": "Remove EXIF",
+    "category": "image",
+    "keys": []
+  },
+  {
+    "name": "rison_decode",
+    "upstream": "Rison Decode",
+    "category": "format",
+    "keys": [
+      "decode_option"
+    ]
+  },
+  {
+    "name": "rison_encode",
+    "upstream": "Rison Encode",
+    "category": "format",
+    "keys": [
+      "encode_option"
+    ]
+  },
+  {
+    "name": "rot8000",
+    "upstream": "ROT8000",
+    "category": "text",
+    "keys": []
+  },
+  {
+    "name": "scatter_chart",
+    "upstream": "Scatter chart",
+    "category": "chart",
+    "keys": [
+      "record_delimiter",
+      "field_delimiter",
+      "use_column_headers_as_labels",
+      "x_label",
+      "y_label",
+      "colour",
+      "point_radius",
+      "use_colour_from_third_column"
+    ]
+  },
+  {
+    "name": "series_chart",
+    "upstream": "Series chart",
+    "category": "chart",
+    "keys": [
+      "record_delimiter",
+      "field_delimiter",
+      "x_label",
+      "point_radius",
+      "series_colours"
+    ]
+  },
+  {
+    "name": "sql_beautify",
+    "upstream": "SQL Beautify",
+    "category": "code",
+    "keys": [
+      "indent_string"
+    ]
+  },
+  {
+    "name": "sql_minify",
+    "upstream": "SQL Minify",
+    "category": "code",
+    "keys": []
+  },
+  {
+    "name": "syntax_highlighter",
+    "upstream": "Syntax highlighter",
+    "category": "code",
+    "keys": [
+      "language"
+    ]
+  },
+  {
+    "name": "text_integer_conversion",
+    "upstream": "Text-Integer Conversion",
+    "category": "encoding",
+    "keys": [
+      "output_format"
+    ]
+  },
+  {
+    "name": "to_bech32",
+    "upstream": "To Bech32",
+    "category": "encoding",
+    "keys": [
+      "human_readable_part_hrp",
+      "encoding",
+      "input_format",
+      "mode",
+      "witness_version"
+    ]
+  },
+  {
+    "name": "to_table",
+    "upstream": "To Table",
+    "category": "format",
+    "keys": [
+      "cell_delimiters",
+      "row_delimiters",
+      "make_first_row_header",
+      "format"
+    ]
+  },
+  {
+    "name": "xkcd_random_number",
+    "upstream": "XKCD Random Number",
+    "category": "analysis",
+    "keys": []
+  },
+  {
+    "name": "javascript_beautify",
+    "upstream": "JavaScript Beautify",
+    "category": "code",
+    "keys": [
+      "indent_string"
+    ]
+  },
+  {
+    "name": "javascript_minify",
+    "upstream": "JavaScript Minify",
+    "category": "code",
+    "keys": []
+  },
+  {
+    "name": "jpath_expression",
+    "upstream": "JPath expression",
+    "category": "format",
+    "keys": [
+      "query",
+      "result_delimiter"
+    ]
+  },
+  {
+    "name": "xpath_expression",
+    "upstream": "XPath expression",
+    "category": "format",
+    "keys": [
+      "xpath",
+      "result_delimiter"
+    ]
+  },
+  {
+    "name": "template",
+    "upstream": "Template",
+    "category": "format",
+    "keys": [
+      "template_definition_handlebars"
+    ]
+  },
+  {
+    "name": "generate_qr_code",
+    "upstream": "Generate QR Code",
+    "category": "image",
+    "keys": [
+      "image_format",
+      "module_size_px",
+      "margin_num_modules",
+      "error_correction"
+    ]
+  },
+  {
+    "name": "parse_qr_code",
+    "upstream": "Parse QR Code",
+    "category": "image",
+    "keys": [
+      "normalise_image"
+    ]
+  },
+  {
+    "name": "split_colour_channels",
+    "upstream": "Split Colour Channels",
+    "category": "image",
+    "keys": []
+  },
+  {
+    "name": "add_text_to_image",
+    "upstream": "Add Text To Image",
+    "category": "image",
+    "keys": [
+      "text",
+      "horizontal_align",
+      "vertical_align",
+      "x_position",
+      "y_position",
+      "size",
+      "red",
+      "green",
+      "blue",
+      "alpha"
+    ]
+  },
+  {
+    "name": "randomize_colour_palette",
+    "upstream": "Randomize Colour Palette",
+    "category": "image",
+    "keys": [
+      "seed"
+    ]
+  },
+  {
+    "name": "hmac",
+    "upstream": "HMAC",
+    "category": "hash",
+    "keys": [
+      "key",
+      "hashing_function",
+      "output_encoding",
+      "uppercase"
+    ]
+  },
+  {
+    "name": "streebog",
+    "upstream": "Streebog",
+    "category": "hash",
+    "keys": [
+      "digest_length",
+      "uppercase"
+    ]
+  },
+  {
+    "name": "bson_serialise",
+    "upstream": "BSON serialise",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "bson_deserialise",
+    "upstream": "BSON deserialise",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "p_list_viewer",
+    "upstream": "P-list Viewer",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "extract_audio_metadata",
+    "upstream": "Extract Audio Metadata",
+    "category": "extract",
+    "keys": [
+      "filename_optional",
+      "max_embedded_text_bytes"
+    ]
+  },
+  {
+    "name": "extract_id3",
+    "upstream": "Extract ID3",
+    "category": "extract",
+    "keys": []
+  },
+  {
+    "name": "parse_asn1_hex_string",
+    "upstream": "Parse ASN.1 hex string",
+    "category": "format",
+    "keys": [
+      "starting_index",
+      "truncate_octet_strings_longer_than"
+    ]
+  },
+  {
+    "name": "parse_x509_certificate",
+    "upstream": "Parse X.509 certificate",
+    "category": "format",
+    "keys": [
+      "input_format"
+    ]
+  },
+  {
+    "name": "parse_x509_crl",
+    "upstream": "Parse X.509 CRL",
+    "category": "format",
+    "keys": [
+      "input_format"
+    ]
+  },
+  {
+    "name": "parse_csr",
+    "upstream": "Parse CSR",
+    "category": "format",
+    "keys": [
+      "input_format"
+    ]
+  },
+  {
+    "name": "protobuf_encode",
+    "upstream": "Protobuf Encode",
+    "category": "format",
+    "keys": [
+      "schema_proto_text"
+    ]
+  },
+  {
+    "name": "protobuf_decode",
+    "upstream": "Protobuf Decode",
+    "category": "format",
+    "keys": [
+      "schema_proto_text",
+      "show_unknown_fields",
+      "show_types"
+    ]
+  },
+  {
+    "name": "generate_de_bruijn_sequence",
+    "upstream": "Generate De Bruijn Sequence",
+    "category": "analysis",
+    "keys": [
+      "alphabet_size_k",
+      "key_length_n"
+    ]
+  },
+  {
+    "name": "ja3_fingerprint",
+    "upstream": "JA3 Fingerprint",
+    "category": "network",
+    "keys": [
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "ja3s_fingerprint",
+    "upstream": "JA3S Fingerprint",
+    "category": "network",
+    "keys": [
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "ja4_fingerprint",
+    "upstream": "JA4 Fingerprint",
+    "category": "network",
+    "keys": [
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "ja4server_fingerprint",
+    "upstream": "JA4Server Fingerprint",
+    "category": "network",
+    "keys": [
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "hassh_client_fingerprint",
+    "upstream": "HASSH Client Fingerprint",
+    "category": "network",
+    "keys": [
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "hassh_server_fingerprint",
+    "upstream": "HASSH Server Fingerprint",
+    "category": "network",
+    "keys": [
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "show_on_map",
+    "upstream": "Show on map",
+    "category": "network",
+    "keys": [
+      "zoom_level",
+      "input_format",
+      "input_delimiter"
+    ]
+  },
+  {
+    "name": "extract_lsb",
+    "upstream": "Extract LSB",
+    "category": "extract",
+    "keys": [
+      "colour_pattern_1",
+      "colour_pattern_2",
+      "colour_pattern_3",
+      "colour_pattern_4",
+      "pixel_order",
+      "bit"
+    ]
+  },
+  {
+    "name": "show_base64_offsets",
+    "upstream": "Show Base64 Offsets",
+    "category": "analysis",
+    "keys": [
+      "alphabet",
+      "show_variable_chars_and_padding",
+      "input_format"
+    ]
+  },
+  {
+    "name": "generate_all_checksums",
+    "upstream": "Generate all checksums",
+    "category": "analysis",
+    "keys": [
+      "length_bits",
+      "include_names"
+    ]
+  },
+  {
+    "name": "ctph",
+    "upstream": "CTPH",
+    "category": "analysis",
+    "keys": []
+  },
+  {
+    "name": "ssdeep",
+    "upstream": "SSDEEP",
+    "category": "analysis",
+    "keys": []
+  },
+  {
+    "name": "compare_ctph_hashes",
+    "upstream": "Compare CTPH hashes",
+    "category": "analysis",
+    "keys": [
+      "delimiter"
+    ]
+  },
+  {
+    "name": "compare_ssdeep_hashes",
+    "upstream": "Compare SSDEEP hashes",
+    "category": "analysis",
+    "keys": [
+      "delimiter"
+    ]
+  },
+  {
+    "name": "analyse_hash",
+    "upstream": "Analyse hash",
+    "category": "analysis",
+    "keys": []
+  },
+  {
+    "name": "jq",
+    "upstream": "Jq",
+    "category": "format",
+    "keys": [
+      "query",
+      "raw"
+    ]
+  },
+  {
+    "name": "jwt_decode",
+    "upstream": "JWT Decode",
+    "category": "format",
+    "keys": []
+  }
+]

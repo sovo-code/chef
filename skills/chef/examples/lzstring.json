@@ -1,0 +1,5 @@
+[
+  {"op":"From Base64"},
+  {"op":"LZString Compress","args":["Base64"]},
+  {"op":"LZString Decompress","args":["Base64"]}
+]

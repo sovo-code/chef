@@ -1,0 +1,6 @@
+[
+  {"op":"From Hex"},
+  {"op":"Generate Image","args":["RGB",1,2]},
+  {"op":"Flip Image","args":["Horizontal"]},
+  {"op":"Extract RGBA","args":[",",true]}
+]

@@ -1,0 +1,1171 @@
+[
+  {
+    "name": "aes_encrypt",
+    "upstream": "AES Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output",
+      "additional_authenticated_data"
+    ]
+  },
+  {
+    "name": "aes_decrypt",
+    "upstream": "AES Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output",
+      "gcm_tag",
+      "additional_authenticated_data"
+    ]
+  },
+  {
+    "name": "aes_key_wrap",
+    "upstream": "AES Key Wrap",
+    "category": "crypto",
+    "keys": [
+      "key_kek",
+      "iv",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "aes_key_unwrap",
+    "upstream": "AES Key Unwrap",
+    "category": "crypto",
+    "keys": [
+      "key_kek",
+      "iv",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "blowfish_encrypt",
+    "upstream": "Blowfish Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "blowfish_decrypt",
+    "upstream": "Blowfish Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "des_encrypt",
+    "upstream": "DES Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "des_decrypt",
+    "upstream": "DES Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "triple_des_encrypt",
+    "upstream": "Triple DES Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "key_encoding",
+      "iv",
+      "iv_encoding",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "triple_des_decrypt",
+    "upstream": "Triple DES Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "key_encoding",
+      "iv",
+      "iv_encoding",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "rc2_encrypt",
+    "upstream": "RC2 Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "rc2_decrypt",
+    "upstream": "RC2 Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "sm4_encrypt",
+    "upstream": "SM4 Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "sm4_decrypt",
+    "upstream": "SM4 Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "cmac",
+    "upstream": "CMAC",
+    "category": "hash",
+    "keys": [
+      "key",
+      "encryption_algorithm"
+    ]
+  },
+  {
+    "name": "chacha",
+    "upstream": "ChaCha",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "nonce",
+      "counter",
+      "rounds",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "salsa20",
+    "upstream": "Salsa20",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "nonce",
+      "counter",
+      "rounds",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "xsalsa20",
+    "upstream": "XSalsa20",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "nonce",
+      "counter",
+      "rounds",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "rabbit",
+    "upstream": "Rabbit",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "endianness",
+      "input",
+      "output"
+    ]
+  },
+  {
+    "name": "sha0",
+    "upstream": "SHA0",
+    "category": "hash",
+    "keys": [
+      "rounds"
+    ]
+  },
+  {
+    "name": "snefru",
+    "upstream": "SNEFRU",
+    "category": "hash",
+    "keys": [
+      "size",
+      "rounds"
+    ]
+  },
+  {
+    "name": "has_160",
+    "upstream": "HAS-160",
+    "category": "hash",
+    "keys": [
+      "rounds"
+    ]
+  },
+  {
+    "name": "derive_pbkdf2_key",
+    "upstream": "Derive PBKDF2 key",
+    "category": "crypto",
+    "keys": [
+      "passphrase",
+      "key_size",
+      "iterations",
+      "hashing_function",
+      "salt"
+    ]
+  },
+  {
+    "name": "derive_hkdf_key",
+    "upstream": "Derive HKDF key",
+    "category": "crypto",
+    "keys": [
+      "salt",
+      "info",
+      "hashing_function",
+      "extract_mode",
+      "l_number_of_output_octets"
+    ]
+  },
+  {
+    "name": "derive_evp_key",
+    "upstream": "Derive EVP key",
+    "category": "crypto",
+    "keys": [
+      "passphrase",
+      "key_size",
+      "iterations",
+      "hashing_function",
+      "salt"
+    ]
+  },
+  {
+    "name": "gost_hash",
+    "upstream": "GOST Hash",
+    "category": "hash",
+    "keys": [
+      "algorithm",
+      "digest_length",
+      "sbox"
+    ]
+  },
+  {
+    "name": "generate_hotp",
+    "upstream": "Generate HOTP",
+    "category": "crypto",
+    "keys": [
+      "name",
+      "code_length",
+      "counter"
+    ]
+  },
+  {
+    "name": "rc4",
+    "upstream": "RC4",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "rc4_drop",
+    "upstream": "RC4 Drop",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "input_format",
+      "output_format",
+      "number_of_dwords_to_drop"
+    ]
+  },
+  {
+    "name": "xxtea_encrypt",
+    "upstream": "XXTEA Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key"
+    ]
+  },
+  {
+    "name": "xxtea_decrypt",
+    "upstream": "XXTEA Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key"
+    ]
+  },
+  {
+    "name": "argon2",
+    "upstream": "Argon2",
+    "category": "crypto",
+    "keys": [
+      "salt",
+      "iterations",
+      "memory_kib",
+      "parallelism",
+      "hash_length_bytes",
+      "variant",
+      "output_format"
+    ]
+  },
+  {
+    "name": "bcrypt_parse",
+    "upstream": "Bcrypt parse",
+    "category": "crypto",
+    "keys": []
+  },
+  {
+    "name": "scrypt",
+    "upstream": "Scrypt",
+    "category": "crypto",
+    "keys": [
+      "salt",
+      "iterations_n",
+      "memory_factor_r",
+      "parallelization_factor_p",
+      "key_length"
+    ]
+  },
+  {
+    "name": "enigma",
+    "upstream": "Enigma",
+    "category": "crypto",
+    "keys": [
+      "model",
+      "rotor_4th_rotor",
+      "rotor_4th_ring",
+      "rotor_4th_pos",
+      "left_rotor",
+      "left_ring",
+      "left_pos",
+      "middle_rotor",
+      "middle_ring",
+      "middle_pos",
+      "right_rotor",
+      "right_ring",
+      "right_pos",
+      "reflector",
+      "plugboard",
+      "strict"
+    ]
+  },
+  {
+    "name": "typex",
+    "upstream": "Typex",
+    "category": "crypto",
+    "keys": [
+      "rotor_1st_rotor",
+      "rotor_1st_rotor_reversed",
+      "rotor_1st_rotor_ring_setting",
+      "rotor_1st_rotor_initial_value",
+      "rotor_2nd_rotor",
+      "rotor_2nd_rotor_reversed",
+      "rotor_2nd_rotor_ring_setting",
+      "rotor_2nd_rotor_initial_value",
+      "rotor_3rd_rotor",
+      "rotor_3rd_rotor_reversed",
+      "rotor_3rd_rotor_ring_setting",
+      "rotor_3rd_rotor_initial_value",
+      "rotor_4th_rotor",
+      "rotor_4th_rotor_reversed",
+      "rotor_4th_rotor_ring_setting",
+      "rotor_4th_rotor_initial_value",
+      "rotor_5th_rotor",
+      "rotor_5th_rotor_reversed",
+      "rotor_5th_rotor_ring_setting",
+      "rotor_5th_rotor_initial_value",
+      "reflector",
+      "plugboard",
+      "typex_keyboard_emulation",
+      "strict_output"
+    ]
+  },
+  {
+    "name": "ecdsa_signature_conversion",
+    "upstream": "ECDSA Signature Conversion",
+    "category": "crypto",
+    "keys": [
+      "input_format",
+      "output_format"
+    ]
+  },
+  {
+    "name": "rc6_encrypt",
+    "upstream": "RC6 Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output",
+      "padding",
+      "word_size",
+      "rounds"
+    ]
+  },
+  {
+    "name": "rc6_decrypt",
+    "upstream": "RC6 Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mode",
+      "input",
+      "output",
+      "padding",
+      "word_size",
+      "rounds"
+    ]
+  },
+  {
+    "name": "generate_uuid",
+    "upstream": "Generate UUID",
+    "category": "generate",
+    "keys": [
+      "version"
+    ]
+  },
+  {
+    "name": "generate_lorem_ipsum",
+    "upstream": "Generate Lorem Ipsum",
+    "category": "generate",
+    "keys": [
+      "length",
+      "length_in"
+    ]
+  },
+  {
+    "name": "get_time",
+    "upstream": "Get Time",
+    "category": "datetime",
+    "keys": [
+      "granularity"
+    ]
+  },
+  {
+    "name": "numberwang",
+    "upstream": "Numberwang",
+    "category": "generate",
+    "keys": []
+  },
+  {
+    "name": "pseudo_random_integer_generator",
+    "upstream": "Pseudo-Random Integer Generator",
+    "category": "generate",
+    "keys": [
+      "number_of_integers",
+      "min_value",
+      "max_value",
+      "delimiter",
+      "output"
+    ]
+  },
+  {
+    "name": "pseudo_random_number_generator",
+    "upstream": "Pseudo-Random Number Generator",
+    "category": "generate",
+    "keys": [
+      "number_of_bytes",
+      "output_as"
+    ]
+  },
+  {
+    "name": "shuffle",
+    "upstream": "Shuffle",
+    "category": "text",
+    "keys": [
+      "delimiter"
+    ]
+  },
+  {
+    "name": "bcrypt",
+    "upstream": "Bcrypt",
+    "category": "hash",
+    "keys": [
+      "rounds"
+    ]
+  },
+  {
+    "name": "generate_totp",
+    "upstream": "Generate TOTP",
+    "category": "crypto",
+    "keys": [
+      "name",
+      "code_length",
+      "epoch_offset_t0",
+      "interval_t1",
+      "timestamp"
+    ]
+  },
+  {
+    "name": "ls47_encrypt",
+    "upstream": "LS47 Encrypt",
+    "category": "crypto",
+    "keys": [
+      "password",
+      "padding",
+      "signature"
+    ]
+  },
+  {
+    "name": "ls47_decrypt",
+    "upstream": "LS47 Decrypt",
+    "category": "crypto",
+    "keys": [
+      "password",
+      "padding"
+    ]
+  },
+  {
+    "name": "public_key_from_certificate",
+    "upstream": "Public Key from Certificate",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "avro_to_json",
+    "upstream": "Avro to JSON",
+    "category": "format",
+    "keys": [
+      "force_valid_json"
+    ]
+  },
+  {
+    "name": "javascript_parser",
+    "upstream": "JavaScript Parser",
+    "category": "code",
+    "keys": [
+      "location_info",
+      "range_info",
+      "include_tokens_array",
+      "include_comments_array",
+      "report_errors_and_try_to_continue"
+    ]
+  },
+  {
+    "name": "jwt_sign",
+    "upstream": "JWT Sign",
+    "category": "crypto",
+    "keys": [
+      "private_secret_key",
+      "signing_algorithm"
+    ]
+  },
+  {
+    "name": "jwt_verify",
+    "upstream": "JWT Verify",
+    "category": "crypto",
+    "keys": [
+      "public_secret_key",
+      "signing_algorithm"
+    ]
+  },
+  {
+    "name": "fernet_encrypt",
+    "upstream": "Fernet Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key"
+    ]
+  },
+  {
+    "name": "fernet_decrypt",
+    "upstream": "Fernet Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key"
+    ]
+  },
+  {
+    "name": "generate_ecdsa_key_pair",
+    "upstream": "Generate ECDSA Key Pair",
+    "category": "crypto",
+    "keys": [
+      "elliptic_curve",
+      "output_format"
+    ]
+  },
+  {
+    "name": "ecdsa_sign",
+    "upstream": "ECDSA Sign",
+    "category": "crypto",
+    "keys": [
+      "ecdsa_private_key_pem",
+      "message_digest_algorithm",
+      "output_format"
+    ]
+  },
+  {
+    "name": "ecdsa_verify",
+    "upstream": "ECDSA Verify",
+    "category": "crypto",
+    "keys": [
+      "input_format",
+      "message_digest_algorithm",
+      "ecdsa_public_key_pem",
+      "message",
+      "message_format"
+    ]
+  },
+  {
+    "name": "public_key_from_private_key",
+    "upstream": "Public Key from Private Key",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "gost_encrypt",
+    "upstream": "GOST Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "input_type",
+      "output_type",
+      "algorithm",
+      "sbox",
+      "block_mode",
+      "key_meshing_mode",
+      "padding"
+    ]
+  },
+  {
+    "name": "gost_decrypt",
+    "upstream": "GOST Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "input_type",
+      "output_type",
+      "algorithm",
+      "sbox",
+      "block_mode",
+      "key_meshing_mode",
+      "padding"
+    ]
+  },
+  {
+    "name": "gost_key_wrap",
+    "upstream": "GOST Key Wrap",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "user_key_material",
+      "input_type",
+      "output_type",
+      "algorithm",
+      "sbox",
+      "key_wrapping"
+    ]
+  },
+  {
+    "name": "gost_key_unwrap",
+    "upstream": "GOST Key Unwrap",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "user_key_material",
+      "input_type",
+      "output_type",
+      "algorithm",
+      "sbox",
+      "key_wrapping"
+    ]
+  },
+  {
+    "name": "gost_sign",
+    "upstream": "GOST Sign",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "input_type",
+      "output_type",
+      "algorithm",
+      "sbox",
+      "mac_length"
+    ]
+  },
+  {
+    "name": "gost_verify",
+    "upstream": "GOST Verify",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "iv",
+      "mac",
+      "input_type",
+      "algorithm",
+      "sbox"
+    ]
+  },
+  {
+    "name": "sm2_encrypt",
+    "upstream": "SM2 Encrypt",
+    "category": "crypto",
+    "keys": [
+      "public_key_x",
+      "public_key_y",
+      "output_format",
+      "curve"
+    ]
+  },
+  {
+    "name": "sm2_decrypt",
+    "upstream": "SM2 Decrypt",
+    "category": "crypto",
+    "keys": [
+      "private_key",
+      "input_format",
+      "curve"
+    ]
+  },
+  {
+    "name": "generate_rsa_key_pair",
+    "upstream": "Generate RSA Key Pair",
+    "category": "crypto",
+    "keys": [
+      "rsa_key_length",
+      "output_format"
+    ]
+  },
+  {
+    "name": "rsa_encrypt",
+    "upstream": "RSA Encrypt",
+    "category": "crypto",
+    "keys": [
+      "rsa_public_key_pem",
+      "encryption_scheme",
+      "message_digest_algorithm"
+    ]
+  },
+  {
+    "name": "rsa_decrypt",
+    "upstream": "RSA Decrypt",
+    "category": "crypto",
+    "keys": [
+      "rsa_private_key_pem",
+      "key_password",
+      "encryption_scheme",
+      "message_digest_algorithm"
+    ]
+  },
+  {
+    "name": "rsa_sign",
+    "upstream": "RSA Sign",
+    "category": "crypto",
+    "keys": [
+      "rsa_private_key_pem",
+      "key_password",
+      "message_digest_algorithm"
+    ]
+  },
+  {
+    "name": "rsa_verify",
+    "upstream": "RSA Verify",
+    "category": "crypto",
+    "keys": [
+      "rsa_public_key_pem",
+      "message",
+      "message_format",
+      "message_digest_algorithm"
+    ]
+  },
+  {
+    "name": "jwk_to_pem",
+    "upstream": "JWK to PEM",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "pem_to_jwk",
+    "upstream": "PEM to JWK",
+    "category": "format",
+    "keys": []
+  },
+  {
+    "name": "generate_pgp_key_pair",
+    "upstream": "Generate PGP Key Pair",
+    "category": "crypto",
+    "keys": [
+      "key_type",
+      "password_optional",
+      "name_optional",
+      "email_optional"
+    ]
+  },
+  {
+    "name": "pgp_encrypt",
+    "upstream": "PGP Encrypt",
+    "category": "crypto",
+    "keys": [
+      "public_key_of_recipient"
+    ]
+  },
+  {
+    "name": "pgp_decrypt",
+    "upstream": "PGP Decrypt",
+    "category": "crypto",
+    "keys": [
+      "private_key_of_recipient",
+      "private_key_passphrase"
+    ]
+  },
+  {
+    "name": "pgp_encrypt_and_sign",
+    "upstream": "PGP Encrypt and Sign",
+    "category": "crypto",
+    "keys": [
+      "private_key_of_signer",
+      "private_key_passphrase",
+      "public_key_of_recipient"
+    ]
+  },
+  {
+    "name": "pgp_decrypt_and_verify",
+    "upstream": "PGP Decrypt and Verify",
+    "category": "crypto",
+    "keys": [
+      "public_key_of_signer",
+      "private_key_of_recipient",
+      "private_key_password"
+    ]
+  },
+  {
+    "name": "pgp_verify",
+    "upstream": "PGP Verify",
+    "category": "crypto",
+    "keys": [
+      "public_key_of_signer"
+    ]
+  },
+  {
+    "name": "disassemble_x86",
+    "upstream": "Disassemble x86",
+    "category": "code",
+    "keys": [
+      "bit_mode",
+      "compatibility",
+      "code_segment_cs",
+      "offset_ip",
+      "show_instruction_hex",
+      "show_instruction_position"
+    ]
+  },
+  {
+    "name": "disassemble_arm",
+    "upstream": "Disassemble ARM",
+    "category": "code",
+    "keys": [
+      "architecture",
+      "mode",
+      "endianness",
+      "starting_address_hex",
+      "show_instruction_hex",
+      "show_instruction_position"
+    ]
+  },
+  {
+    "name": "optical_character_recognition",
+    "upstream": "Optical Character Recognition",
+    "category": "image",
+    "keys": [
+      "show_confidence",
+      "ocr_engine_mode"
+    ]
+  },
+  {
+    "name": "generate_all_hashes",
+    "upstream": "Generate all hashes",
+    "category": "hash",
+    "keys": [
+      "length_bits",
+      "include_names"
+    ]
+  },
+  {
+    "name": "lorenz",
+    "upstream": "Lorenz",
+    "category": "crypto",
+    "keys": [
+      "model",
+      "wheel_pattern",
+      "kt_schalter",
+      "mode",
+      "input_type",
+      "output_type",
+      "ita2_format",
+      "psi1_start",
+      "psi2_start",
+      "psi3_start",
+      "psi4_start",
+      "psi5_start",
+      "mu37_start",
+      "mu61_start",
+      "chi1_start",
+      "chi2_start",
+      "chi3_start",
+      "chi4_start",
+      "chi5_start",
+      "psi1_lugs",
+      "psi2_lugs",
+      "psi3_lugs",
+      "psi4_lugs",
+      "psi5_lugs",
+      "mu37_lugs",
+      "mu61_lugs",
+      "chi1_lugs",
+      "chi2_lugs",
+      "chi3_lugs",
+      "chi4_lugs",
+      "chi5_lugs"
+    ]
+  },
+  {
+    "name": "sigaba",
+    "upstream": "SIGABA",
+    "category": "crypto",
+    "keys": [
+      "rotor_1st_cipher_rotor",
+      "rotor_1st_cipher_rotor_reversed",
+      "rotor_1st_cipher_rotor_initial_value",
+      "rotor_2nd_cipher_rotor",
+      "rotor_2nd_cipher_rotor_reversed",
+      "rotor_2nd_cipher_rotor_initial_value",
+      "rotor_3rd_cipher_rotor",
+      "rotor_3rd_cipher_rotor_reversed",
+      "rotor_3rd_cipher_rotor_initial_value",
+      "rotor_4th_cipher_rotor",
+      "rotor_4th_cipher_rotor_reversed",
+      "rotor_4th_cipher_rotor_initial_value",
+      "rotor_5th_cipher_rotor",
+      "rotor_5th_cipher_rotor_reversed",
+      "rotor_5th_cipher_rotor_initial_value",
+      "rotor_1st_control_rotor",
+      "rotor_1st_control_rotor_reversed",
+      "rotor_1st_control_rotor_initial_value",
+      "rotor_2nd_control_rotor",
+      "rotor_2nd_control_rotor_reversed",
+      "rotor_2nd_control_rotor_initial_value",
+      "rotor_3rd_control_rotor",
+      "rotor_3rd_control_rotor_reversed",
+      "rotor_3rd_control_rotor_initial_value",
+      "rotor_4th_control_rotor",
+      "rotor_4th_control_rotor_reversed",
+      "rotor_4th_control_rotor_initial_value",
+      "rotor_5th_control_rotor",
+      "rotor_5th_control_rotor_reversed",
+      "rotor_5th_control_rotor_initial_value",
+      "rotor_1st_index_rotor",
+      "rotor_1st_index_rotor_initial_value",
+      "rotor_2nd_index_rotor",
+      "rotor_2nd_index_rotor_initial_value",
+      "rotor_3rd_index_rotor",
+      "rotor_3rd_index_rotor_initial_value",
+      "rotor_4th_index_rotor",
+      "rotor_4th_index_rotor_initial_value",
+      "rotor_5th_index_rotor",
+      "rotor_5th_index_rotor_initial_value",
+      "sigaba_mode"
+    ]
+  },
+  {
+    "name": "md6",
+    "upstream": "MD6",
+    "category": "hash",
+    "keys": [
+      "size",
+      "levels",
+      "key"
+    ]
+  },
+  {
+    "name": "argon2_compare",
+    "upstream": "Argon2 compare",
+    "category": "crypto",
+    "keys": [
+      "encoded_hash"
+    ]
+  },
+  {
+    "name": "bcrypt_compare",
+    "upstream": "Bcrypt compare",
+    "category": "crypto",
+    "keys": [
+      "hash"
+    ]
+  },
+  {
+    "name": "ciphersaber2_decrypt",
+    "upstream": "CipherSaber2 Decrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "rounds"
+    ]
+  },
+  {
+    "name": "ciphersaber2_encrypt",
+    "upstream": "CipherSaber2 Encrypt",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "rounds"
+    ]
+  },
+  {
+    "name": "flask_session_decode",
+    "upstream": "Flask Session Decode",
+    "category": "crypto",
+    "keys": [
+      "view_timestamp"
+    ]
+  },
+  {
+    "name": "flask_session_sign",
+    "upstream": "Flask Session Sign",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "salt",
+      "algorithm"
+    ]
+  },
+  {
+    "name": "flask_session_verify",
+    "upstream": "Flask Session Verify",
+    "category": "crypto",
+    "keys": [
+      "key",
+      "salt",
+      "algorithm",
+      "view_timestamp"
+    ]
+  },
+  {
+    "name": "jsonata_query",
+    "upstream": "Jsonata Query",
+    "category": "analysis",
+    "keys": [
+      "query"
+    ]
+  },
+  {
+    "name": "microsoft_script_decoder",
+    "upstream": "Microsoft Script Decoder",
+    "category": "code",
+    "keys": []
+  },
+  {
+    "name": "play_media",
+    "upstream": "Play Media",
+    "category": "format",
+    "keys": [
+      "input_format"
+    ]
+  },
+  {
+    "name": "sleep",
+    "upstream": "Sleep",
+    "category": "datetime",
+    "keys": [
+      "time_ms"
+    ]
+  },
+  {
+    "name": "yara_rules",
+    "upstream": "YARA Rules",
+    "category": "analysis",
+    "keys": [
+      "rules",
+      "show_strings",
+      "show_string_lengths",
+      "show_metadata",
+      "show_counts",
+      "show_rule_warnings",
+      "show_console_module_messages"
+    ]
+  },
+  {
+    "name": "http_request",
+    "upstream": "HTTP request",
+    "category": "network",
+    "keys": [
+      "method",
+      "url",
+      "headers",
+      "mode",
+      "show_response_metadata",
+      "send"
+    ]
+  },
+  {
+    "name": "dns_over_https",
+    "upstream": "DNS over HTTPS",
+    "category": "network",
+    "keys": [
+      "resolver",
+      "request_type",
+      "answer_data_only",
+      "disable_dnssec_validation",
+      "send"
+    ]
+  }
+]

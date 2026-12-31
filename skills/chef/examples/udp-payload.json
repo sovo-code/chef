@@ -1,0 +1,5 @@
+[
+  {"op":"From Hex"},
+  {"op":"Strip UDP header"},
+  {"op":"utf8_decode"}
+]
